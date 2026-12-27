@@ -4,4 +4,4 @@ Puts Roleplaying in Skyrim (RoleRim) values back at game start when a later plug
 
 The installer picks the DLL: **new** for Skyrim 1.6.1170 and newer (including 1.7.x), **older** for Skyrim VR and 1.6.1130 and older.
 
-Testing: the new DLL loads on 1.7.104 and reads a 1161-plugin load order, which had nothing to restore. The restore decision was checked outside the game; writing values back has not been observed in game. The older DLL builds but has not been tested in game.
+Testing: restoring a global and a game setting was later confirmed in game on 1.7.104. Race, encounter zone, faction and player skill writes, and the older DLL, are not tested in game. Superseded by 1.0.0.
