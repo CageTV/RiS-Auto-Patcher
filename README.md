@@ -26,9 +26,12 @@ Install the zip with your mod manager. The installer asks which DLL to use:
 Results: `Documents/My Games/Skyrim Special Edition/SKSE/RiSPatcher.log`, one line per restored or kept value and a summary.
 
 ## Testing status
-* New DLL: loaded on 1.7.104 and read 1161 plugins (797 records watched); that load order had nothing to restore.
-* The restore decision was checked outside the game with a deliberately reverting plugin (896 values picked up). Writing the values back has **not** been observed in game.
+* New DLL, in game on 1.7.104: with a test plugin that reverted `CarriageCost` and `fBarterMax`, both were restored (2 restored, 0 failed; 797 records watched over 1164 plugins). This was run on an earlier build with the same patching code.
+* Race, encounter zone, faction and player skill values are picked up by the offline check, but writing them back has not been checked in game.
 * Older DLL: builds, **not tested in game** on any version.
+
+## Known limit
+Saves keep their own copy of globals, so on an existing save a restored global may be replaced by the saved value. Game settings are not saved and apply to every save.
 
 ## Build
 * New: `build.cmd` (needs a checkout of alandtse/CommonLibSSE-NG; pass `-DCOMMONLIB_DIR=<path>` if it is not at the default).

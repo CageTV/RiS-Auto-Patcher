@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(RiSPatcher VERSION 0.2.0 LANGUAGES CXX)
+project(RiSPatcher VERSION 1.0.0 LANGUAGES CXX)
 
 # alandtse's CommonLibSSE-NG (branch ng): one DLL for Skyrim SE/AE including 1.7.x.
 set(COMMONLIB_DIR "F:/WorkSpace/CommonLibSSE-NG-alandtse" CACHE PATH "CommonLibSSE-NG checkout")
