@@ -1,0 +1,4 @@
+build/
+release/*.zip
+release/stage/
+*.log

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>RiS Auto Patcher</moduleName>
+  <requiredInstallFiles>
+    <folder source="core" destination=""/>
+    <file source="README.md" destination="RiS Auto Patcher README.md"/>
+    <file source="LICENSE.txt" destination="RiS Auto Patcher LICENSE.txt"/>
+    <file source="NOTICE.txt" destination="RiS Auto Patcher NOTICE.txt"/>
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Game version">
+      <optionalFileGroups order="Explicit">
+        <group name="RiSPatcher.dll" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="New (Skyrim 1.6.1170 and newer)">
+              <description>For Skyrim SE/AE 1.6.1170 and every later version, including 1.7.x.</description>
+              <files><folder source="new" destination=""/></files>
+              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns><pattern><dependencies><gameDependency version="1.6.1170.0"/></dependencies><type name="Recommended"/></pattern></patterns></dependencyType></typeDescriptor>
+            </plugin>
+            <plugin name="Older (Skyrim VR and 1.6.1130 and older)">
+              <description>For Skyrim VR and SE/AE 1.6.1130 and older. Not tested in game.</description>
+              <files><folder source="older" destination=""/></files>
+              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns><pattern><dependencies><gameDependency version="1.6.1170.0"/></dependencies><type name="Optional"/></pattern></patterns></dependencyType></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Lineage names">
+      <optionalFileGroups order="Explicit">
+        <group name="NPCs Names Distributor" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Ashlander and Reachfolk lineage names">
+              <description>Needs NPCs Names Distributor, SPID, RoleRim - Lineages, Ashlander Nomads Names and Reachmen Tribes Names. Leave unticked if you do not use them.</description>
+              <files><folder source="names" destination=""/></files>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

@@ -1,0 +1,16 @@
+RiS Auto Patcher
+
+Copyright (c) 2026 CageTV
+
+Source code: https://github.com/CageTV/RiS-Auto-Patcher (the tag matching each release).
+
+RiSPatcher.dll is built with CommonLibSSE-NG: alandtse's branch (GNU General Public License v3.0 with a modding exception)
+for the "new" DLL and CharmedBaryon's (MIT) for the "older" DLL. It is distributed under the GNU General Public License,
+version 3 or (at your option) any later version. The full GPL-3.0 text is in LICENSE.txt.
+
+src/Core.h contains a small DEFLATE decoder written after puff.c by Mark Adler (zlib licence).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+This mod contains no files from Roleplaying in Skyrim. It reads the installed plugins while the game starts.

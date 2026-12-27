@@ -1,0 +1,39 @@
+# RiS Auto Patcher
+
+An SKSE plugin for **Roleplaying in Skyrim** (the `RoleRim - *.esp` plugins). When a plugin later in your load order puts an older value back over a RoleRim change, this puts the RoleRim value back while the game loads. No patch ESP, no Papyrus, no MCM; nothing is written to your plugins or your save by it.
+
+## What it watches
+* Races: skill bonuses, height, weight, starting health / magicka / stamina, carry weight, regeneration, unarmed damage and reach, race spells
+* Encounter zones: rank, minimum and maximum level, flags
+* Globals and numeric game settings
+* Faction crime values
+* The player's starting skills
+
+A value is restored only when the winning plugin holds a value from **before** RoleRim. A later mod that sets its own new value is left alone (set `bForce = true` to make RoleRim always win).
+
+## Requirements
+SKSE64, Address Library for SKSE Plugins, and the Roleplaying in Skyrim modules you use.
+
+Optional lineage names: also needs NPCs Names Distributor, SPID, RoleRim - Lineages, and the *Ashlander Nomads Names* and *Reachmen Tribes Names* name sets. It gives those names to Ashlander Dunmer and Reachfolk Breton lineages only.
+
+## Install
+Install the zip with your mod manager. The installer asks which DLL to use:
+* **New**: Skyrim SE/AE 1.6.1170 and newer, including 1.7.x
+* **Older**: Skyrim VR and 1.6.1130 and older
+
+## Settings and log
+`Data/SKSE/Plugins/RiSPatcher.ini` (read once at game start). `bDryRun = true` only logs what would change.
+Results: `Documents/My Games/Skyrim Special Edition/SKSE/RiSPatcher.log`, one line per restored or kept value and a summary.
+
+## Testing status
+* New DLL: loaded on 1.7.104 and read 1161 plugins (797 records watched); that load order had nothing to restore.
+* The restore decision was checked outside the game with a deliberately reverting plugin (896 values picked up). Writing the values back has **not** been observed in game.
+* Older DLL: builds, **not tested in game** on any version.
+
+## Build
+* New: `build.cmd` (needs a checkout of alandtse/CommonLibSSE-NG; pass `-DCOMMONLIB_DIR=<path>` if it is not at the default).
+* Older: `legacy\build.cmd` (CommonLibSSE-NG through vcpkg).
+* `tools/check.cpp`: runs the decisions against a list of plugins without the game.
+
+## Licence
+GNU GPL v3 or later. See LICENSE.txt and NOTICE.txt.
